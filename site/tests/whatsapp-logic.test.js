@@ -1,0 +1,11 @@
+const assert = require('node:assert');
+const { whatsappUrl } = require('../whatsapp-logic.js');
+const m = 'Olá! Teste';
+const base = 'https://wa.me/5519999406333?text=' + encodeURIComponent(m);
+assert.strictEqual(whatsappUrl('', m), '');
+assert.strictEqual(whatsappUrl('123', m), '');
+assert.strictEqual(whatsappUrl('(19) 99940-6333', m), base);
+assert.strictEqual(whatsappUrl('+55 19 99940-6333', m), base);
+assert.strictEqual(whatsappUrl('5519999406333', m), base);
+assert.strictEqual(whatsappUrl(undefined, m), '');
+console.log('whatsapp-logic: ok');
